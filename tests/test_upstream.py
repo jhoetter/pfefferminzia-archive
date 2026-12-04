@@ -6,9 +6,9 @@ def test_imports_verified_participant_safe_dataset():
     db = create_database(":memory:")
     result = import_falk_dataset(db, force=True)
     assert result["upstreamCommit"] == FALK_UPSTREAM_COMMIT
-    assert result["tables"] == 67
-    assert result["rows"] == 29_559
-    assert result["referenceTables"] == 43
+    assert result["tables"] == 68
+    assert result["rows"] == 29_575
+    assert result["referenceTables"] == 44
     assert dict(db.execute("SELECT partner_id, vorname, nachname FROM core_partner WHERE partner_id = ?", ("PTR-00000001",)).fetchone()) == {
         "partner_id": "PTR-00000001", "vorname": "Simone", "nachname": "Niederberger"
     }

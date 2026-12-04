@@ -121,7 +121,10 @@ uv run pfefferminzia instructor status
 - `web/` – das Cockpit: statisches HTML/JS/CSS, direkt von Python ausgeliefert
 - `slides/` – reveal.js-/D3-Folien, lokal eingebettet; `vorstand.html` ist die Vorstandspräsentation aus Drill 10
 - `tests/` – pytest für Fachregeln, MCP, Checkpoints und den Workshop-Ablauf
-- `vendor/falk-pfefferminzia/` – Falk Uebernickels synthetischer Datensatz (Submodul, gepinnt)
+- `dataset/` – Falk Uebernickels synthetischer Datensatz, Generator und Kurs Tag 1 (`dataset/kurs/`); früher ein Submodul, jetzt mit Historie in diesem Repo
+- `slides/foliensatz/` – Vorlagen-Foliensatz «Golden Age» (reveal.js, eine HTML-Datei), früher `falkue/ai-studio-foliensatz`
+
+**Ein Repo für alles.** Johannes und Falk arbeiten in diesem einen Repository. Das Workshop-System liegt im Root (`pfefferminzia/`, `web/`, `slides/`, `tests/`), der Datensatz samt Generator und Kurs Tag 1 unter `dataset/` (eigene `pyproject.toml`, eigene Tests: `cd dataset && uv run pytest`), der Foliensatz unter `slides/foliensatz/`. Die früheren Repos `falkue/Pfefferminzia`, `falkue/ai-studio-foliensatz` und `jhoetter/pfefferminzia-old` sind nur noch Archiv.
 
 Kein Node, kein npm, kein Build-Schritt. Manuell starten:
 

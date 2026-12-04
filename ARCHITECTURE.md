@@ -16,7 +16,7 @@ tickets cannot send email.
 
 ```mermaid
 flowchart LR
-    FALK[Falk Pfefferminzia\npinned Git submodule] -->|verified CSV import| IMPORT[Dataset importer]
+    FALK[Falk Pfefferminzia\nfolder dataset/] -->|verified CSV import| IMPORT[Dataset importer]
     DOCS[Tariff reference tables] -->|deterministic generation| PDF[28 workshop PDF references]
     IMPORT --> DB[(Local SQLite)]
     PDF --> DB
@@ -50,10 +50,10 @@ cannot drift between stdio and HTTP.
 | Falk reference data | `reference_*` | Imported reference catalogs and tariff generations |
 | Falk instructor truth | none | Deliberately excluded from the operational service |
 | Local ticket operations | tickets, messages, attachments, drafts, events | Application-owned and audited |
-| Falk tariff documents | documents plus `data/tariffs/catalog.json` | Indexed directly from the pinned upstream submodule |
+| Falk tariff documents | documents plus `data/tariffs/catalog.json` | Indexed directly from the repository folder `dataset/` |
 | Local claim workflow | `workshop_claims`, recommendations, tasks, events | Mutable exercise projection over selected Falk `core_schaden` records |
 
-The upstream revision is pinned in Git and recorded with manifest and table
+The dataset snapshot is versioned in Git and its origin commit is recorded with manifest and table
 hashes in `source_datasets` and `source_tables`. A forced import recreates only
 derived upstream tables. Workshop commands link to stable Falk IDs and do not
 write into `core_*`, `migration_*`, or `reference_*`.
@@ -222,7 +222,7 @@ virtual instant, while audit timestamps retain real UTC time.
 
 ## Upstream compatibility
 
-The pinned Falk revision renders deterministic tariff PDFs but does not generate
+The Falk dataset renders deterministic tariff PDFs but does not generate
 operational claim transactions. The application indexes the tariff files
 directly; mutable local additions use exact published identifiers but remain
 visibly separate:
@@ -232,7 +232,7 @@ visibly separate:
   exact upstream `core_schaden` identifiers;
 - source notes distinguish imported Falk facts from point-in-time exercise
   state;
-- no local extension is written back into the submodule.
+- no local extension is written back into `dataset/`.
 
 When further upstream document or transaction waves arrive, adapters should map
 their native tables into the existing domain interfaces, verify identifiers and

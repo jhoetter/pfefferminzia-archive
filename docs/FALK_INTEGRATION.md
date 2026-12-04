@@ -2,11 +2,13 @@
 
 ## Decision
 
-This application treats
-[`falkue/Pfefferminzia`](https://github.com/falkue/Pfefferminzia) as the
-canonical teaching-domain source. It is pinned as a Git submodule at commit
-`53a80bf49176a5066b80f0d4d509f096c16f57e7`. We adapt this application's data
-and identifiers to Falk's repository, not the reverse.
+This application treats the teaching dataset by Falk Uebernickel (formerly
+[`falkue/Pfefferminzia`](https://github.com/falkue/Pfefferminzia)) as the
+canonical teaching-domain source. Since December 2026 it lives in this
+repository as the folder `dataset/`, merged with its full Git history (it was a
+Git submodule before). `FALK_UPSTREAM_COMMIT` names the upstream commit the
+snapshot derives from (`f147e9f4090ecf34325bf1609da1a893986e085c`). We adapt
+this application's data and identifiers to the dataset, not the reverse.
 
 The deterministic tariff-sheet renderer was contributed upstream in
 [`falkue/Pfefferminzia#1`](https://github.com/falkue/Pfefferminzia/pull/1) and
@@ -27,7 +29,7 @@ then rebuilds local read models:
 | `data/truth/S` | not imported | Instructor-only solutions remain outside the service |
 | raw HAPO/VERA/MINT exports | not imported | Preserved upstream; not needed by the current operational UI |
 
-The current scale-S snapshot produces 67 imported tables and 29,559 rows. The
+The current scale-S snapshot produces 68 imported tables and 29,575 rows. The
 import records the upstream commit, dataset/schema versions, manifest hash,
 per-table hashes, row counts, generation time, import time, and attribution.
 
@@ -41,7 +43,7 @@ condensed Markdown/PDF tariff sheets from those values.
 
 Local adapter: `data/tariffs/catalog.json` provides application-facing metadata.
 The database index points directly to
-`vendor/falk-pfefferminzia/data/documents/S/tarife`; no local PDF renderer or
+`dataset/data/documents/S/tarife`; no local PDF renderer or
 duplicate document copy remains. The application embeds the upstream PDF next
 to its Markdown source. The documents are synthetic teaching material, not
 complete or binding terms.
@@ -82,16 +84,14 @@ declared storyline invariants.
 
 ## Update procedure
 
-1. Review upstream release notes and planned schema changes.
-2. Update the submodule pointer on a dedicated branch.
-3. Update `FALK_UPSTREAM_COMMIT` and verify the tariff catalog against the
-   upstream documents.
-4. Run `uv run pfefferminzia data-import --force`; all manifest and CSV hashes
-   must verify.
-5. Run `uv run pytest`. There is no separate frontend build step.
-6. Compare row counts, persona invariants, contract/document resolution, and
-   participant truth-layer exclusion.
-7. Review local `workshop_*` adapters for upstream replacements before merging.
+Falk and Johannes now work in the same repository, so there is no upstream
+pointer to update. A change to `dataset/` is a normal commit:
 
-The application never automatically follows upstream `main`; reproducibility
-depends on an explicit reviewed submodule commit.
+1. Change the generator, reference data or course material inside `dataset/`.
+2. If the dataset changed, regenerate it as described in `dataset/README.md`.
+3. Run `uv run pfefferminzia data-import --force`; all manifest and CSV hashes
+   must verify.
+4. Run `uv run pytest`. There is no separate frontend build step.
+5. Compare row counts, persona invariants, contract/document resolution, and
+   participant truth-layer exclusion.
+6. Review local `workshop_*` adapters for changed dataset facts before merging.

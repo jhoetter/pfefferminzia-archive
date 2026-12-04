@@ -12,6 +12,9 @@
 # (ohne --single-branch holt git auch main mit data/truth in den lokalen Klon)
 #
 # Aufruf: scripts/build_teilnehmer_branch.sh [--no-push]
+# ACHTUNG: Dieses Skript stammt aus dem frueheren eigenen Repo und geht davon aus, dass dieser Ordner das
+# Repo-Root ist. Im gemeinsamen Repo (dataset/ als Unterordner) muss es vor dem Einsatz angepasst werden,
+# z. B. mit `git subtree split --prefix=dataset` als Quelle statt `main`.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

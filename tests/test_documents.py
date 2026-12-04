@@ -9,7 +9,7 @@ def test_maps_every_tariff_generation_to_upstream_pdf(full_db):
     documents = list_tariffs(full_db)
     assert len(documents) == 28
     assert all(document["sourceCommit"] == FALK_UPSTREAM_COMMIT for document in documents)
-    upstream = "vendor/falk-pfefferminzia/data/documents/S/tarife"
+    upstream = "dataset/data/documents/S/tarife"
     assert all(resolve_storage_path(f"{upstream}/{document['filename']}").exists() for document in documents)
     sample = next(document for document in documents if document["id"] == "RW-HP-AHB-DE-2013")
     pdf = PdfReader(resolve_storage_path(f"{upstream}/{sample['filename']}"))
