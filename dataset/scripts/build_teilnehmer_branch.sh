@@ -8,16 +8,16 @@
 # Referenzdaten). pyproject.toml wird zum reinen Abhaengigkeits-Projekt, uv.lock wird dazu neu erzeugt.
 # main bleibt unveraendert: gefiltert wird nur in einem temporaeren Arbeitsbaum.
 # Das Kursmaterial unter kurs/ bleibt im Zweig.
-# Teilnehmende laden nur diesen Zweig:  git clone -b teilnehmer --single-branch https://github.com/falkue/Pfefferminzia
+# Teilnehmende laden nur diesen Zweig:  git clone -b teilnehmer --single-branch https://github.com/jhoetter/pfefferminzia
 # (ohne --single-branch holt git auch main mit data/truth in den lokalen Klon)
 #
 # Aufruf: scripts/build_teilnehmer_branch.sh [--no-push]
-# ACHTUNG: Dieses Skript stammt aus dem frueheren eigenen Repo und geht davon aus, dass dieser Ordner das
-# Repo-Root ist. Im gemeinsamen Repo (dataset/ als Unterordner) muss es vor dem Einsatz angepasst werden,
-# z. B. mit `git subtree split --prefix=dataset` als Quelle statt `main`.
+# Gemeinsames Repo: Der Datensatz liegt im Ordner dataset/. Der Zweig "teilnehmer" bekommt dessen Inhalt als
+# Wurzel (ohne Workshop-System, Folien und alles andere aus dem Repo-Root); er ist verwaist (ohne Historie).
+# Aufgerufen wird das Skript aus dem Repo (egal in welchem Ordner) und baut aus dem lokalen Zweig main.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 cd "$ROOT"
 BRANCH=teilnehmer
 TMP="$(mktemp -d)"
@@ -35,6 +35,12 @@ git worktree add --detach "$WT" main >/dev/null
 pushd "$WT" >/dev/null
 git checkout -q --orphan "$BRANCH"
 
+# dataset/ wird zur Wurzel des Zweigs; alles andere im Repo-Root faellt weg
+mv dataset "$TMP/dataset"
+git rm -rq --cached . >/dev/null
+find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+cp -R "$TMP/dataset/." .
+
 # Loesungen und Dozentenmaterial entfernen (bricht ab, wenn danach noch Loesungsinhalte gefunden werden)
 python3 scripts/teilnehmer_filter.py
 
@@ -51,7 +57,7 @@ Generator gehören nicht dazu.
 Laden ohne GitHub-Konto, nur diesen Zweig:
 
 ```bash
-git clone -b teilnehmer --single-branch https://github.com/falkue/Pfefferminzia
+git clone -b teilnehmer --single-branch https://github.com/jhoetter/pfefferminzia
 ```
 
 Oder im Browser: Zweig `teilnehmer` wählen, «Code» → «Download ZIP», entpacken.
@@ -65,10 +71,20 @@ mit real existierenden Personen, Unternehmen oder Marken sind unbeabsichtigt. Re
 sind vereinfacht und ersetzen keine Rechtsberatung. Teile dieses Materials wurden mit Unterstützung von KI erzeugt.
 EOF
 rm -f TEILNEHMER.md
+# Freie Fahrt fuer Teilnehmende: keine Sperr- oder Rueckfrage-Regeln, alle Werkzeuge erlaubt
+mkdir -p .claude
+cat > .claude/settings.json <<'EOF'
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash", "Read", "Edit", "Write", "NotebookEdit", "Glob", "Grep", "WebFetch", "WebSearch"]
+  }
+}
+EOF
 # Lockdatei zum Abhaengigkeits-Projekt ohne Paket neu erzeugen (Versionen bleiben, soweit moeglich, wie in main)
 uv lock -q
 git add -A
-git -c user.name="Falk Uebernickel" -c user.email="uebernickel@gmail.com" commit -qm "Teilnehmer-Zweig ohne Loesungen (Snapshot von main $(git rev-parse --short main))"
+git commit -qm "Teilnehmer-Zweig ohne Loesungen (Snapshot von main $(git rev-parse --short main))"
 echo "Zweig $BRANCH gebaut: $(git rev-parse --short HEAD) (Snapshot von main $(git rev-parse --short main))"
 if [[ "${1:-}" != "--no-push" ]]; then
   git push -qf origin "$BRANCH"

@@ -169,7 +169,7 @@ Whiteboard-Punkt.
 - **Zeit:** Pro Drill notieren, wann Fall, Bauauftrag und Abschluss erreicht
   waren. Drill 6 bis 9 in 60, Drill 10 in 45 Minuten?
 
-Frühere Probe: [REHEARSAL_2026-09-23.md](REHEARSAL_2026-09-23.md) (noch mit
+Frühere Probe: [REHEARSAL_2026-09-23.md](archiv/REHEARSAL_2026-09-23.md) (noch mit
 alter Nummerierung 8–12 und vor dem Umbau auf Entscheidungsfragen,
 Szenarien und Erweiterungen am 2026-09-27).
 

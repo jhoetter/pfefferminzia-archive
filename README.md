@@ -192,3 +192,7 @@ noch keine Lizenz; Weiterverwendung außerhalb des Workshops bitte mit dem
 Repo-Inhaber klären. Namensgleichheit mit realen Firmen ist unbeabsichtigt;
 rechtliche Aussagen sind vereinfachtes Lehrmaterial, keine Beratung. Teile
 von Material und Software entstanden mit KI-Unterstützung.
+
+## Lizenz
+
+Code (`pfefferminzia/`, `web/`, `tests/`, `scripts/`, `video-beispiel/`): MIT, siehe [LICENSE](LICENSE). Daten, Dokumente, Folien und Kursmaterial: CC BY 4.0, siehe [LICENSE-DATA.md](LICENSE-DATA.md) (dort auch, was ausgenommen ist: Logos und Bibliotheken Dritter, Remotion, Musik). Für `dataset/` gelten zusätzlich Falks eigene Lizenzdateien.

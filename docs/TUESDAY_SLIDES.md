@@ -5,7 +5,7 @@ separaten Agentisch-Vortrag und acht kurze Session-Decks. Im laufenden Workshop 
 Deck; die [Gesamtpräsentation](../slides/index.html?deck=gesamt) ist vor allem
 für Vorbereitung und Nacharbeit gedacht. Der separate Vortrag
 [„Jede Aufgabe zuerst agentisch“](../slides/index.html?deck=agentisch)
-überträgt Johannes’ 35-seitige PDF `input-agentisches-arbeiten (2).pdf` als
+überträgt Johannes’ 35-seitige PDF `input-agentisches-arbeiten.pdf` (liegt im Release „workshop-medien“, nicht im Repo) als
 35-Folien-Vortrag in Falks Golden-Age-Design. HLE- und METR-Folien sowie alle
 14 Bildbeispiele inklusive Token-Dashboard, Produkt-Screenshots, Personas und
 Council sind enthalten. Persönliche Einschätzungen sind als solche

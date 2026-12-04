@@ -14,6 +14,12 @@ alle erleben dasselbe. Die Regeln hier sind so geschrieben, dass Sonnet sie
 wörtlich befolgen kann: Halte dich genau daran, auch wenn eine Abkürzung
 schneller wäre.
 
+**Ordner `dataset/`:** Das ist der Kursdatensatz mit Generator und Material
+für Falks Tag 1 (eigene `CLAUDE.md` mit eigenen Tutor-Regeln). Im Dienstag-System
+gelten **nur die Regeln in dieser Datei**; `dataset/` ist ein Nachschlagewerk.
+Öffne `dataset/data/truth/` (die Lösungen) und den Generator nie, außer die
+Dozentin verlangt es ausdrücklich.
+
 ## 0. So sprichst du
 
 **Wer vor dir sitzt:** Stell dir die Leiterin Leistung Leben einer
